@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 data/
 models/
+.coverage
+.coverage.*
+htmlcov/
+coverage.json
