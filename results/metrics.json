@@ -1,0 +1,119 @@
+{
+  "model": "standardized logistic regression, C=1.0",
+  "training_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "training_games": 9075,
+  "test_season": 2026,
+  "model_metrics": {
+    "games": 2276,
+    "correct": 1245,
+    "accuracy": 0.54701230228471,
+    "log_loss": 0.687807426477573,
+    "brier_score": 0.24730486334100032,
+    "roc_auc": 0.5534518277571252
+  },
+  "home_baseline_metrics": {
+    "games": 2276,
+    "correct": 1200,
+    "accuracy": 0.5272407732864675,
+    "log_loss": 0.691672356856749,
+    "brier_score": 0.24926293912040054,
+    "roc_auc": 0.5
+  },
+  "training_home_win_probability": 0.5294765840220386,
+  "always_pick_home_accuracy": 0.5272407732864675,
+  "accuracy_target": 0.58,
+  "features": [
+    "win_rate_10_difference",
+    "run_difference_10_difference",
+    "win_rate_30_difference",
+    "run_difference_30_difference",
+    "win_rate_season_difference",
+    "run_difference_season_difference"
+  ],
+  "evaluation": "Fixed model; preceding dates only; 10-game warm-up per team per season; regular season",
+  "audit": {
+    "2022": {
+      "schedule_rows": 2479,
+      "unique_game_ids": 2430,
+      "duplicate_rows": 49,
+      "excluded_resumed_games": 1,
+      "retained_games": 2429
+    },
+    "2023": {
+      "schedule_rows": 2476,
+      "unique_game_ids": 2430,
+      "duplicate_rows": 46,
+      "excluded_resumed_games": 7,
+      "retained_games": 2423
+    },
+    "2024": {
+      "schedule_rows": 2469,
+      "unique_game_ids": 2430,
+      "duplicate_rows": 39,
+      "excluded_resumed_games": 3,
+      "excluded_without_completed_result": 1,
+      "retained_games": 2426
+    },
+    "2025": {
+      "schedule_rows": 2464,
+      "unique_game_ids": 2430,
+      "duplicate_rows": 34,
+      "excluded_resumed_games": 4,
+      "retained_games": 2426
+    },
+    "2026": {
+      "schedule_rows": 2459,
+      "unique_game_ids": 2430,
+      "duplicate_rows": 29,
+      "excluded_resumed_games": 1,
+      "excluded_without_completed_result": 1,
+      "retained_games": 2428
+    }
+  },
+  "sources": [
+    {
+      "season": 2022,
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2022&gameType=R",
+      "retrieved_at_utc": "2026-11-29T20:55:28.170560+00:00",
+      "download_sha256": "11eeea60d8fa2616e66a191d9e0d3b0c30185c6e5fc3d5786884a0c4b1e1ba86"
+    },
+    {
+      "season": 2023,
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2023&gameType=R",
+      "retrieved_at_utc": "2026-11-29T20:55:29.048903+00:00",
+      "download_sha256": "eb8b18a8a25c1bf017f6512b7770f0ecfcc0f69c04dac38707e874046788ef68"
+    },
+    {
+      "season": 2024,
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2024&gameType=R",
+      "retrieved_at_utc": "2026-11-29T20:55:30.142100+00:00",
+      "download_sha256": "9733d248b6a6d1635eb91802f504d70ebedc49b5aa87e7ae962cafb40b18879b"
+    },
+    {
+      "season": 2025,
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2025&gameType=R",
+      "retrieved_at_utc": "2026-11-29T20:55:30.993902+00:00",
+      "download_sha256": "a8e90faf13a67f04762e019c465e38c66def1d7c4fbc8621c47cb0785fac2948"
+    },
+    {
+      "season": 2026,
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2026&gameType=R",
+      "retrieved_at_utc": "2026-11-29T20:55:31.595985+00:00",
+      "download_sha256": "9c94b214f55c16c14b4683ffd14845cdbd65e8d0b0c628de4c45c2295f3091b3"
+    }
+  ],
+  "created_at_utc": "2026-11-29T20:55:32.570734+00:00",
+  "limitations": [
+    "Historical replay using today's corrected final results, not archived live predictions.",
+    "Prior official dates approximate information availability; exact game-end times are not fetched.",
+    "All same-date results withheld, including doubleheader game one.",
+    "Resumed games excluded from both history and evaluation.",
+    "No pitcher, injury, lineup, Statcast, park, weather or news inputs in this baseline.",
+    "A descriptive single-season backtest; 58% is an unachieved target unless measured accuracy reaches it."
+  ]
+}
